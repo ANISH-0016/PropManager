@@ -1,29 +1,28 @@
 # PropManager
-Commercial Real Estate Tenant Portal &amp; Automated Maintenance Dispatch System
 
-## What it does
+PropManager helps tenants in commercial buildings report a maintenance issue and see who is handling it. A tenant can submit a request from a phone, see the assigned technician and response deadline, and follow the work through completion. The property manager uses a laptop dashboard to spot overdue requests, assign work and record how each issue was resolved.
 
-- Tenants can report maintenance problems.
-- Maintenance requests can be tracked.
-- Requests are assigned to technicians based on the type of problem.
-- Managers can view and manage all requests.
+[Open the live demo](https://propmanager-one.vercel.app) · [Run the rule tests](https://propmanager-one.vercel.app/tests.html)
 
-## Technologies Used
+## How a request moves through the portal
 
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
+1. **Report.** The tenant saves their name and unit once, then submits a description, category and priority.
+2. **Dispatch.** The portal finds available technicians with the matching trade and assigns the one with the fewest open jobs. If nobody matches, the request appears in the manager’s **Unassigned** queue.
+3. **Follow up.** The tenant can check the technician, response target and activity timeline, or add a comment. The manager can filter overdue work, reassign a request or mark it in progress.
+4. **Complete.** The manager records a completion note. The tenant can read the outcome, and the dispatch log retains the assignment history.
 
-## Team Members
+## Try it in three minutes
 
-- Anish Kumar Yemme
-- Shankar Pattar
+In the same browser, choose **Property manager → Technicians** and add a technician whose trade is **HVAC**. Switch to **Tenant**, save a name and room, and submit a **High** priority HVAC request. Open its detail to see the technician and the response target four hours from submission. Switch back to the manager dashboard, complete the request with a note, then return to the tenant view to read it.
 
-## Project Purpose
+## Run locally
 
-When we were looking for a project idea, we found this problem interesting and thought it would be fun to build something that could make maintenance management easier. We are excited to work on PropManager, learn new things, and improve the project as we go.
+Open `propmanager/index.html` in a browser. The app uses HTML, CSS, plain JavaScript and Bootstrap 5.3 from a CDN. It runs directly from the project folder with no installation or build step.
 
-## Note
+Requests, profiles and technicians are saved in the current browser’s local storage. The role switch demonstrates tenant and manager workflows. Separate devices have separate records, and technicians receive no external notifications.
 
-This project is currently under development, and we are working on adding and improving its features.
+For the data model, dispatch rules, test cases and demo checklist, see the [project guide](propmanager/README.md).
+
+## Team
+
+**Anish Kumar Yemme** and **Shankar Pattar** built PropManager as a one-month on-the-job training project to explore how commercial properties can track maintenance from the first report to the final repair.
