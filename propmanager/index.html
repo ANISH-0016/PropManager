@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PropManager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l9-3v19m0-13 5 2v11M8 8h2m-2 4h2m-2 4h2m6-3h1m-1 4h1"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7m-2-1v11h-5v-6h-4v6H5V9"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 4h12v16H4V4h4m0-1v3h8V3zM8 10h8m-8 5h8"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 5a5 5 0 0 0-6 6l-5 5a3 3 0 0 0 4 4l6-6a6 6 0 0 0 7-7l-4 3-3-3 3-4z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 6v6l4 2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v6m0-10v.8"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM7.5 12l3 3 6-7"/></symbol>
+      <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m12 3 10 17H2zM12 9v4m0 3v1"/></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 5 6 6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21v-2a8 6 0 0 1 16 0v2"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h3m5 0h10M12 4h4v6h-4zM7 14h4v6H7z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="navbar app-header">
+      <div class="container-fluid px-3 px-md-4">
+        <button class="brand" aria-label="PropManager home" data-screen="home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><span class="d-none d-sm-inline">PropManager</span></button>
+        <div class="role-switch" role="group" aria-label="Portal role">
+          <button data-role="tenant" aria-pressed="false">Tenant</button>
+          <button data-role="manager" aria-pressed="false">Property manager</button>
+        </div>
+      </div>
+    </header>
+    <div class="workspace d-lg-flex">
+      <aside class="navigation-shell">
+        <nav id="navigation" aria-label="Main navigation"></nav>
+        <div id="identity" class="d-none d-lg-flex"></div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <p id="loading"><span class="loading-ring" aria-hidden="true"></span> Loading requests…</p>
+        <div id="feedback" aria-live="polite"></div>
+        <div id="unauthorized" class="card state-card" hidden><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h1 tabindex="-1">Unauthorized</h1>
+          <p id="denial"></p><button class="btn btn-primary" data-screen="home">Go to Home</button>
+        </div>
+        <section id="home" hidden>
+          <div class="card intro">
+            <div class="intro-copy">
+              <span class="eyebrow">PropManager</span>
+              <h1 tabindex="-1">Building maintenance, in one place</h1>
+              <p>Tenants report issues and follow progress. Property managers assign work and track it to completion.</p>
+            </div>
+            <svg class="building-drawing d-none d-md-block" viewBox="0 0 340 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <g opacity=".35" stroke-dasharray="3 5"><path d="m7 165 129 43 192-90M181 12v183M40 68v113M280 40v118"/></g>
+              <path d="m34 80 105 33 135-55-104-31zM34 80v69l105 35 135-58V58M139 113v71"/>
+              <path d="m29 78 110 35 140-56v-5L169 19 29 72zm0-6 110 35 140-55M139 107v6"/>
+              <path d="m40 74 98 29 126-50-95-28zM52 73l115-45m-62 61 116-45M77 63l93 29m-63-41 92 29m-63-40 93 28" opacity=".55"/>
+              <g transform="matrix(1 .32 0 1 40 87)"><rect x="0" y="0" width="14" height="13"/><rect x="19" y="0" width="14" height="13"/><rect x="38" y="0" width="14" height="13"/><rect x="57" y="0" width="14" height="13"/><rect x="76" y="0" width="14" height="13"/><rect x="0" y="21" width="14" height="13"/><rect x="19" y="21" width="14" height="13"/><rect x="38" y="21" width="14" height="13"/><rect x="57" y="21" width="14" height="13"/><rect x="76" y="21" width="14" height="13"/><rect x="0" y="42" width="14" height="13"/><rect x="19" y="42" width="14" height="13"/><rect x="38" y="42" width="14" height="13"/><rect x="57" y="42" width="14" height="13"/><rect x="76" y="42" width="14" height="13"/></g>
+              <g transform="matrix(1 -.42 0 1 146 116)"><rect x="0" y="0" width="16" height="12"/><rect x="20" y="0" width="16" height="12"/><rect x="40" y="0" width="16" height="12"/><rect x="60" y="0" width="16" height="12"/><rect x="80" y="0" width="16" height="12"/><rect x="100" y="0" width="16" height="12"/><rect x="0" y="20" width="16" height="12"/><rect x="20" y="20" width="16" height="12"/><rect x="40" y="20" width="16" height="12"/><rect x="60" y="20" width="16" height="12"/><rect x="80" y="20" width="16" height="12"/><rect x="100" y="20" width="16" height="12"/><rect x="40" y="40" width="16" height="12"/><rect x="60" y="40" width="16" height="12"/><rect x="80" y="40" width="16" height="12"/><rect x="100" y="40" width="16" height="12"/><path d="M0 61V39h35v22M17 39v22"/></g>
+              <path d="m28 150 110 37 143-61m-260 26 117 39 152-64m-168 63 18 6 37-16" />
+            </svg>
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="card role-card tenant-card h-100">
+                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><h2>Tenant</h2>
+                <p>Report an issue and follow it to completion.</p>
+                <button id="tenant-role" class="role-link stretched-link">Continue as tenant <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card role-card manager-card h-100">
+                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><h2>Property manager</h2>
+                <p>See every request, assign technicians and close work.</p>
+                <button id="manager-role" class="role-link stretched-link">Continue as property manager <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="card recent-panel">
+            <h2>Recent activity</h2>
+            <ol id="recent" class="activity"></ol>
+          </div>
+        </section>
+        <section id="profile" hidden>
+          <h1 tabindex="-1">Your tenant details</h1>
+          <form id="profile-form" class="card panel form-panel" novalidate>
+            <p>Save your name and unit in this browser. New requests will use these details.</p>
+            <div>
+              <label for="tenantName">Your name</label>
+              <input id="tenantName" class="form-control" autocomplete="name" required aria-describedby="tenantName-error">
+              <p class="field-error" id="tenantName-error"></p>
+            </div>
+            <div>
+              <label for="roomName">Unit or room ID</label>
+              <input id="roomName" class="form-control" required aria-describedby="roomName-error">
+              <p class="field-error" id="roomName-error"></p>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Save details</button>
+              <button type="button" id="cancel-profile" class="btn btn-outline-secondary">Back</button>
+            </div>
+          </form>
+        </section>
+        <section id="mine" hidden>
+          <div class="list-content">
+            <div class="heading-row">
+              <h1 tabindex="-1">My requests</h1>
+              <button id="new-request" type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New request</button>
+            </div>
+            <div class="card toolbar tenant-toolbar">
+              <div class="viewing-control">
+                <div id="viewing-avatar"></div>
+                <div class="flex-grow-1">
+                  <strong id="tenant-label"></strong>
+                  <small id="room-label" class="d-block"></small>
+                </div>
+                <button class="btn btn-outline-secondary" data-screen="profile">Edit details</button>
+              </div>
+              <button class="btn btn-outline-secondary filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mine-filters" aria-controls="mine-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Filters</button>
+              <div id="mine-filters" class="collapse filter-panel d-md-block">
+                <div class="filter-fields">
+                  <div>
+                    <label for="mine-status">Status</label>
+                    <select id="mine-status" class="form-select"></select>
+                  </div>
+                  <div>
+                    <label for="sort">Sort</label>
+                    <select id="sort" class="form-select"></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 align-items-start">
+            <div class="col-md-5 list-content" id="tenant-list"></div>
+            <div id="tenant-detail" class="detail-slot col-md-7">
+              <p class="card empty-detail"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>Select a request to see its details.</p>
+            </div>
+          </div>
+        </section>
+        <section id="new" hidden>
+          <h1 tabindex="-1">New request</h1>
+          <form id="request-form" class="card panel form-panel" novalidate>
+            <div>
+              <label for="unitId">Unit or room</label>
+              <input id="unitId" class="form-control" readonly aria-describedby="unitId-error">
+              <p class="field-error" id="unitId-error"></p>
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category" class="form-select" aria-describedby="category-error"></select>
+              <p class="field-error" id="category-error"></p>
+            </div>
+            <fieldset id="priority">
+              <legend>Priority</legend>
+              <div id="priority-choices" class="row row-cols-2 row-cols-md-4 g-2"></div>
+              <p class="field-error" id="priority-error"></p>
+            </fieldset>
+            <div>
+              <label for="description">Description</label>
+              <textarea id="description" class="form-control" rows="5" aria-describedby="description-hint description-error"></textarea>
+              <div class="d-flex justify-content-between"><small id="description-hint">At least 10 characters</small><small id="counter">0 / 500</small></div>
+              <p id="description-error" class="field-error"></p>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Submit</button>
+              <button id="cancel-new" type="button" class="btn btn-outline-secondary"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back</button>
+            </div>
+          </form>
+        </section>
+        <section id="detail" class="card panel" hidden>
+          <div><button id="back" type="button" class="btn btn-outline-secondary"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back</button></div>
+          <div class="detail-heading"><h1 tabindex="-1" id="detail-title">Request detail</h1><div id="detail-badges"></div></div>
+          <p id="detail-description" class="description"></p>
+          <div id="steps"></div>
+          <p id="unassigned-note" hidden>No technician matches this category. A manager needs to assign one.</p>
+          <dl class="row g-3" id="detail-fields"></dl>
+          <h2>Activity timeline</h2>
+          <ol id="timeline" class="activity"></ol>
+          <form id="comment-form" novalidate>
+            <label for="comment">Comment</label>
+            <textarea id="comment" class="form-control" rows="3" aria-describedby="comment-error"></textarea>
+            <p id="comment-error" class="field-error"></p>
+            <button class="btn btn-outline-secondary">Add comment</button>
+          </form>
+          <div id="manager-controls" hidden>
+            <h2>Manage request</h2>
+            <button id="progress" type="button" class="btn btn-outline-secondary">Mark in progress</button>
+            <form id="assignment-form" novalidate>
+              <div>
+                <label for="assignee">Technician</label>
+                <select id="assignee" class="form-select" aria-describedby="assignee-error"></select>
+                <p class="field-error" id="assignee-error"></p>
+              </div>
+              <label for="assignment-note">Assignment note (optional)</label>
+              <textarea id="assignment-note" rows="2" class="form-control"></textarea>
+              <button id="assign" class="btn btn-outline-secondary">Assign</button>
+            </form>
+            <form id="complete-form" novalidate>
+              <label for="completionNote">Completion note</label>
+              <textarea id="completionNote" class="form-control" rows="3" aria-describedby="completionNote-error"></textarea>
+              <p id="completionNote-error" class="field-error"></p>
+              <button class="btn btn-primary">Complete</button>
+            </form>
+          </div>
+        </section>
+        <section id="dashboard" hidden>
+          <div class="list-content">
+            <div class="heading-row">
+              <h1 tabindex="-1">Manager dashboard</h1>
+              <button id="export" type="button" class="btn btn-outline-secondary"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Export CSV</button>
+            </div>
+            <div id="counts" class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-2"></div>
+            <p id="average"></p>
+            <div id="overdue-panel" class="card panel">
+              <h2><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg> Overdue requests</h2>
+              <ul id="overdue-list"></ul>
+            </div>
+            <h2>Maintenance requests</h2>
+            <div class="card toolbar">
+              <button class="btn btn-outline-secondary filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-filters" aria-controls="dashboard-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Filters</button>
+              <div id="dashboard-filters" class="collapse filter-panel d-md-block">
+                <div class="filter-fields">
+                  <div>
+                    <label for="search">Search requests</label>
+                    <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="search" class="form-control" type="search"></div>
+                  </div>
+                  <div>
+                    <label for="dash-status">Status</label>
+                    <select id="dash-status" class="form-select"></select>
+                  </div>
+                  <div>
+                    <label for="dash-priority">Priority</label>
+                    <select id="dash-priority" class="form-select"></select>
+                  </div>
+                  <div>
+                    <label for="dash-category">Category</label>
+                    <select id="dash-category" class="form-select"></select>
+                  </div>
+                  <button id="reset-filters" type="button" class="btn btn-outline-secondary">Reset filters</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 align-items-start">
+            <div class="col-lg-7 list-content">
+              <div class="desktop-table d-none d-lg-block">
+                <div class="card table-responsive">
+                  <table class="table align-middle mb-0">
+                    <caption class="visually-hidden">Maintenance requests</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Request</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Tenant</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="request-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div id="manager-list" class="d-lg-none"></div>
+              <div id="dashboard-empty"></div>
+            </div>
+            <div id="manager-detail" class="detail-slot col-lg-5">
+              <p class="card empty-detail"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>Select a request to see its details.</p>
+            </div>
+          </div>
+        </section>
+        <section id="technicians" hidden>
+          <h1 tabindex="-1">Technicians</h1>
+          <form id="technician-form" class="card panel" novalidate>
+            <h2>Add a technician</h2>
+            <div class="row g-3 align-items-start">
+              <div class="col-md-5">
+                <label for="technicianName">Technician name</label>
+                <input id="technicianName" class="form-control" required aria-describedby="technicianName-error">
+                <p class="field-error" id="technicianName-error"></p>
+              </div>
+              <div class="col-md-4">
+                <label for="trade">Trade</label>
+                <select id="trade" class="form-select" required aria-describedby="trade-error"></select>
+                <p class="field-error" id="trade-error"></p>
+              </div>
+              <div class="col-md-3 tech-submit"><button type="submit" class="btn btn-primary">Add technician</button></div>
+            </div>
+          </form>
+          <p id="empty-roster" class="card panel" hidden>No technicians yet. Add a technician to start dispatching requests.</p>
+          <div class="card table-responsive">
+            <table class="table align-middle mb-0">
+              <caption class="visually-hidden">Technicians</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Trade</th>
+                  <th scope="col">Availability</th>
+                  <th scope="col">Open jobs</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="technician-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="log" hidden>
+          <h1 tabindex="-1">Dispatch log</h1>
+          <div class="card toolbar">
+            <button class="btn btn-outline-secondary filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#log-filters" aria-controls="log-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Filters</button>
+            <div id="log-filters" class="collapse filter-panel d-md-block">
+              <div class="filter-fields">
+                <div>
+                  <label for="log-action">Action</label>
+                  <select id="log-action" class="form-select"></select>
+                </div>
+                <div>
+                  <label for="log-tech">Technician</label>
+                  <select id="log-tech" class="form-select"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card table-responsive">
+            <table class="table align-middle mb-0">
+              <caption class="visually-hidden">Dispatch log</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Request</th>
+                  <th scope="col">Technician</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="log-rows"></tbody>
+            </table>
+          </div>
+          <p id="log-empty" hidden>No entries match these filters.</p>
+        </section>
+        <section id="about" hidden>
+          <h1 tabindex="-1">About / Help</h1>
+          <div class="card panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg> How dispatch works</h2>
+            <ol>
+              <li>Match the category to a technician’s trade.</li>
+              <li>Consider available technicians only.</li>
+              <li>Choose the technician with the fewest open jobs.</li>
+              <li>Break a tie using the lowest technician ID.</li>
+              <li>Set the response target from creation. Leave the request unassigned if nobody matches.</li>
+            </ol>
+          </div>
+          <div class="card panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> Demo limits</h2>
+            <p>Your tenant details, technicians and requests are saved in this browser. No real messages are sent. Dispatch uses simplified rules for learning.</p>
+            <p>Role checks are client-side demonstrations only. Use the header to switch roles.</p>
+          </div>
+          <div id="workspace-tools" class="card panel" hidden>
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg> Workspace data</h2>
+            <p>Start with an empty workspace or load the training example. Both options replace all details, requests, technicians and activity saved here.</p>
+            <div class="actions">
+              <button id="clear-workspace" type="button" class="btn btn-outline-secondary">Start empty</button>
+              <button id="reset-sample" type="button" class="btn btn-outline-secondary">Load sample data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
