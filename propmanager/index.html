@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>PropManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
   </head>
@@ -29,11 +32,70 @@
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
       <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="building-sketch" viewBox="0 0 340 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <g opacity=".35" stroke-dasharray="3 5"><path d="m7 165 129 43 192-90M181 12v183M40 68v113M280 40v118"/></g>
+              <path d="m34 80 105 33 135-55-104-31zM34 80v69l105 35 135-58V58M139 113v71"/>
+              <path d="m29 78 110 35 140-56v-5L169 19 29 72zm0-6 110 35 140-55M139 107v6"/>
+              <path d="m40 74 98 29 126-50-95-28zM52 73l115-45m-62 61 116-45M77 63l93 29m-63-41 92 29m-63-40 93 28" opacity=".55"/>
+              <g transform="matrix(1 .32 0 1 40 87)"><rect x="0" y="0" width="14" height="13"/><rect x="19" y="0" width="14" height="13"/><rect x="38" y="0" width="14" height="13"/><rect x="57" y="0" width="14" height="13"/><rect x="76" y="0" width="14" height="13"/><rect x="0" y="21" width="14" height="13"/><rect x="19" y="21" width="14" height="13"/><rect x="38" y="21" width="14" height="13"/><rect x="57" y="21" width="14" height="13"/><rect x="76" y="21" width="14" height="13"/><rect x="0" y="42" width="14" height="13"/><rect x="19" y="42" width="14" height="13"/><rect x="38" y="42" width="14" height="13"/><rect x="57" y="42" width="14" height="13"/><rect x="76" y="42" width="14" height="13"/></g>
+              <g transform="matrix(1 -.42 0 1 146 116)"><rect x="0" y="0" width="16" height="12"/><rect x="20" y="0" width="16" height="12"/><rect x="40" y="0" width="16" height="12"/><rect x="60" y="0" width="16" height="12"/><rect x="80" y="0" width="16" height="12"/><rect x="100" y="0" width="16" height="12"/><rect x="0" y="20" width="16" height="12"/><rect x="20" y="20" width="16" height="12"/><rect x="40" y="20" width="16" height="12"/><rect x="60" y="20" width="16" height="12"/><rect x="80" y="20" width="16" height="12"/><rect x="100" y="20" width="16" height="12"/><rect x="40" y="40" width="16" height="12"/><rect x="60" y="40" width="16" height="12"/><rect x="80" y="40" width="16" height="12"/><rect x="100" y="40" width="16" height="12"/><path d="M0 61V39h35v22M17 39v22"/></g>
+              <path d="m28 150 110 37 143-61m-260 26 117 39 152-64m-168 63 18 6 37-16" />
+            </symbol>
+      <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8m-8 4h5"/></symbol>
+      <!-- The two buildings share one drawing of walls, windows and a roof. -->
+      <symbol id="office-block" viewBox="0 0 140 160">
+        <path fill="var(--teal-paper)" d="m8 39 76-30 49 20-76 32z"/>
+        <path fill="white" d="m8 39 49 22v90L8 128z"/>
+        <path fill="var(--teal-glass)" d="m57 61 76-32v91l-76 31z"/>
+        <path fill="var(--teal-soft)" d="m17 39 67-25 39 15-66 27z"/>
+        <path fill="none" stroke="var(--teal-dark)" stroke-width="3" d="m24 58 19 8m-19 9 19 8m-19 9 19 8m-19 9 19 8"/>
+        <g fill="none" stroke="var(--teal-dark)" stroke-width="6">
+          <path d="m66 70 58-24m-58 40 58-24m-58 40 58-24m-58 40 58-24"/>
+        </g>
+        <path fill="none" stroke="var(--teal-glass)" stroke-width="3" d="M83 58v70m17-78v70m16-77v70"/>
+        <path fill="var(--teal-dark)" d="m29 137 1-17 12 5v18z"/>
+      </symbol>
+      <symbol id="home-estate" viewBox="0 0 340 222">
+        <g fill="none" stroke="var(--teal-glass)" opacity=".45">
+          <path stroke-dasharray="3 6" d="m5 157 133 57 194-80M7 139l132 55 182-75M45 94V35m97 166v17M283 53V16"/>
+          <circle cx="289" cy="50" r="20"/><circle cx="289" cy="50" r="27"/>
+        </g>
+        <path fill="var(--teal-dark)" d="m17 147 169-68 127 50v8l-169 70-127-52z"/>
+        <path fill="var(--teal-glass)" d="m17 147 169-68 127 50-169 69z"/>
+        <path fill="var(--teal-soft)" d="m32 146 155-60 110 43-153 63z"/>
+        <use href="#office-block" x="129" y="3" width="132" height="154"/>
+        <use href="#office-block" x="58" y="57" width="120" height="133"/>
+        <path fill="none" stroke="var(--teal-dark)" stroke-width="2" d="m35 148 22 9m128 21 52-21m-46 25 52-21"/>
+        <g transform="translate(230 116)">
+          <rect x="3" y="5" width="60" height="66" rx="12" fill="var(--teal-dark)"/>
+          <rect width="60" height="66" rx="12" fill="white"/>
+          <rect x="17" y="-4" width="26" height="10" rx="4" fill="var(--teal-glass)"/>
+          <path fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m10 24 4 4 8-9m6 5h20m-38 17 4 4 8-9m6 5h16"/>
+        </g>
+      </symbol>
+      <!-- Each small drawing explains a different request state. -->
+      <symbol id="art-inbox" viewBox="0 0 96 64">
+        <path d="M18 42 30 19h36l12 23v12H18z"/><path d="M18 42h18l4 7h16l4-7h18"/>
+        <rect x="34" y="9" width="28" height="29" rx="4"/><path d="M41 18h14m-14 7h9"/>
+      </symbol>
+      <symbol id="art-search" viewBox="0 0 96 64">
+        <rect x="18" y="12" width="43" height="40" rx="6"/><path d="M26 23h22m-22 8h12"/>
+        <circle cx="58" cy="38" r="13"/><path d="m68 48 10 10"/>
+      </symbol>
+      <symbol id="art-select" viewBox="0 0 96 64">
+        <rect x="12" y="12" width="60" height="40" rx="6"/><path d="M33 13v38m-14-29h7m-7 8h7m13-8h22"/>
+        <path d="m57 31 2 25 7-9 10-2z"/>
+      </symbol>
+      <symbol id="art-sent" viewBox="0 0 96 64">
+        <rect x="21" y="8" width="41" height="48" rx="6"/><path d="M31 20h20m-20 8h13"/>
+        <circle cx="62" cy="42" r="15"/><path d="m55 42 5 5 10-11"/>
+      </symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
     <header class="navbar app-header">
       <div class="container-fluid px-3 px-md-4">
         <button class="brand" aria-label="PropManager home" data-screen="home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><span class="d-none d-sm-inline">PropManager</span></button>
+        <span class="top-title">Maintenance workspace</span>
         <div class="role-switch" role="group" aria-label="Portal role">
           <button data-role="tenant" aria-pressed="false">Tenant</button>
           <button data-role="manager" aria-pressed="false">Property manager</button>
@@ -42,11 +104,12 @@
     </header>
     <div class="workspace d-lg-flex">
       <aside class="navigation-shell">
+        <button class="brand sidebar-brand" aria-label="PropManager home" data-screen="home"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><span class="d-none d-sm-inline">PropManager</span></button>
         <nav id="navigation" aria-label="Main navigation"></nav>
         <div id="identity" class="d-none d-lg-flex"></div>
       </aside>
       <main id="main" tabindex="-1">
-        <p id="loading"><span class="loading-ring" aria-hidden="true"></span> Loading requests…</p>
+        <p id="loading" role="status"><span class="loading-ring" aria-hidden="true"></span> Loading requests…</p>
         <div id="feedback" aria-live="polite"></div>
         <div id="unauthorized" class="card state-card" hidden><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
           <h1 tabindex="-1">Unauthorized</h1>
@@ -55,19 +118,11 @@
         <section id="home" hidden>
           <div class="card intro">
             <div class="intro-copy">
-              <span class="eyebrow">PropManager</span>
-              <h1 tabindex="-1">Building maintenance, in one place</h1>
-              <p>Tenants report issues and follow progress. Property managers assign work and track it to completion.</p>
+              <h1 tabindex="-1">Building maintenance, in one place.</h1>
+              <p>Report an issue in your space and follow the repair to completion.</p>
             </div>
-            <svg class="building-drawing d-none d-md-block" viewBox="0 0 340 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-              <g opacity=".35" stroke-dasharray="3 5"><path d="m7 165 129 43 192-90M181 12v183M40 68v113M280 40v118"/></g>
-              <path d="m34 80 105 33 135-55-104-31zM34 80v69l105 35 135-58V58M139 113v71"/>
-              <path d="m29 78 110 35 140-56v-5L169 19 29 72zm0-6 110 35 140-55M139 107v6"/>
-              <path d="m40 74 98 29 126-50-95-28zM52 73l115-45m-62 61 116-45M77 63l93 29m-63-41 92 29m-63-40 93 28" opacity=".55"/>
-              <g transform="matrix(1 .32 0 1 40 87)"><rect x="0" y="0" width="14" height="13"/><rect x="19" y="0" width="14" height="13"/><rect x="38" y="0" width="14" height="13"/><rect x="57" y="0" width="14" height="13"/><rect x="76" y="0" width="14" height="13"/><rect x="0" y="21" width="14" height="13"/><rect x="19" y="21" width="14" height="13"/><rect x="38" y="21" width="14" height="13"/><rect x="57" y="21" width="14" height="13"/><rect x="76" y="21" width="14" height="13"/><rect x="0" y="42" width="14" height="13"/><rect x="19" y="42" width="14" height="13"/><rect x="38" y="42" width="14" height="13"/><rect x="57" y="42" width="14" height="13"/><rect x="76" y="42" width="14" height="13"/></g>
-              <g transform="matrix(1 -.42 0 1 146 116)"><rect x="0" y="0" width="16" height="12"/><rect x="20" y="0" width="16" height="12"/><rect x="40" y="0" width="16" height="12"/><rect x="60" y="0" width="16" height="12"/><rect x="80" y="0" width="16" height="12"/><rect x="100" y="0" width="16" height="12"/><rect x="0" y="20" width="16" height="12"/><rect x="20" y="20" width="16" height="12"/><rect x="40" y="20" width="16" height="12"/><rect x="60" y="20" width="16" height="12"/><rect x="80" y="20" width="16" height="12"/><rect x="100" y="20" width="16" height="12"/><rect x="40" y="40" width="16" height="12"/><rect x="60" y="40" width="16" height="12"/><rect x="80" y="40" width="16" height="12"/><rect x="100" y="40" width="16" height="12"/><path d="M0 61V39h35v22M17 39v22"/></g>
-              <path d="m28 150 110 37 143-61m-260 26 117 39 152-64m-168 63 18 6 37-16" />
-            </svg>
+            <button id="home-report" type="button" class="hero-action">Report an issue <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+            <svg class="estate-art" viewBox="0 0 340 222" aria-hidden="true"><use href="#home-estate"></use></svg>
           </div>
           <div class="row g-3 mb-4">
             <div class="col-md-6">
@@ -85,47 +140,65 @@
               </div>
             </div>
           </div>
+          <div class="how-panel">
+            <h2>How it works</h2>
+            <ol class="how-steps">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><div><strong>Report an issue</strong><span>Describe what needs fixing in your unit.</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg><div><strong>We assign a technician</strong><span>We check the trade and who’s available.</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><div><strong>Track it to completion</strong><span>Follow updates and add a comment.</span></div></li>
+            </ol>
+          </div>
           <div class="card recent-panel">
             <h2>Recent activity</h2>
             <ol id="recent" class="activity"></ol>
           </div>
         </section>
         <section id="profile" hidden>
-          <h1 tabindex="-1">Your tenant details</h1>
-          <form id="profile-form" class="card panel form-panel" novalidate>
-            <p>Save your name and unit in this browser. New requests will use these details.</p>
+          <form autocomplete="off" id="profile-form" class="card panel form-panel" novalidate>
+            <div class="form-heading">
+              <span class="form-tile"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+              <h1 tabindex="-1" id="profile-title">Your tenant details</h1>
+              <p id="profile-note">New requests will use this name and unit.</p>
+            </div>
             <div>
               <label for="tenantName">Your name</label>
-              <input id="tenantName" class="form-control" autocomplete="name" required aria-describedby="tenantName-error">
+              <input id="tenantName" class="form-control" autocomplete="off" required aria-describedby="tenantName-error">
               <p class="field-error" id="tenantName-error"></p>
             </div>
             <div>
               <label for="roomName">Unit or room ID</label>
-              <input id="roomName" class="form-control" required aria-describedby="roomName-error">
+              <input id="roomName" autocomplete="off" class="form-control" required aria-describedby="roomName-error">
               <p class="field-error" id="roomName-error"></p>
             </div>
             <div class="actions">
               <button type="submit" class="btn btn-primary">Save details</button>
               <button type="button" id="cancel-profile" class="btn btn-outline-secondary">Back</button>
             </div>
+            <p class="profile-helper"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Saved in this browser only.</p>
           </form>
         </section>
         <section id="mine" hidden>
           <div class="list-content">
-            <div class="heading-row">
-              <h1 tabindex="-1">My requests</h1>
-              <button id="new-request" type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New request</button>
-            </div>
-            <div class="card toolbar tenant-toolbar">
-              <div class="viewing-control">
-                <div id="viewing-avatar"></div>
-                <div class="flex-grow-1">
-                  <strong id="tenant-label"></strong>
-                  <small id="room-label" class="d-block"></small>
+            <div class="tenant-heading">
+              <div>
+                <h1 tabindex="-1">My requests</h1>
+                <div class="tenant-welcome">
+                  <span id="viewing-avatar"></span>
+                  <span><strong id="tenant-label"></strong> · <span id="room-label"></span></span>
                 </div>
-                <button class="btn btn-outline-secondary" data-screen="profile">Edit details</button>
               </div>
-              <button class="btn btn-outline-secondary filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mine-filters" aria-controls="mine-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Filters</button>
+              <button id="new-request" type="button" class="hero-action"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New request</button>
+              <svg class="tenant-sketch" viewBox="16 12 282 190" aria-hidden="true"><use href="#building-sketch" width="340" height="220"></use></svg>
+            </div>
+            <div class="tenant-toolbar">
+              <p id="tenant-count" aria-live="polite" aria-atomic="true"></p>
+              <div class="list-tools">
+                <button class="list-tool" type="button" data-screen="profile">Edit details</button>
+                <button class="list-tool filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mine-filters" aria-controls="mine-filters" aria-expanded="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
+                  <span id="mine-filter-label">Filters</span>
+                </button>
+              </div>
               <div id="mine-filters" class="collapse filter-panel d-md-block">
                 <div class="filter-fields">
                   <div>
@@ -143,13 +216,16 @@
           <div class="row g-3 align-items-start">
             <div class="col-md-5 list-content" id="tenant-list"></div>
             <div id="tenant-detail" class="detail-slot col-md-7">
-              <p class="card empty-detail"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>Select a request to see its details.</p>
+              <div class="card empty-detail"><svg class="state-art" viewBox="0 0 96 64" aria-hidden="true"><use href="#art-select"></use></svg><h2>Request details</h2><p>Select a request to see its progress and comments.</p></div>
             </div>
           </div>
         </section>
         <section id="new" hidden>
-          <h1 tabindex="-1">New request</h1>
           <form id="request-form" class="card panel form-panel" novalidate>
+            <div class="form-heading"><span class="form-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>
+              <h1 tabindex="-1">New request</h1>
+              <p>Tell us what needs attention in your unit.</p>
+            </div>
             <div>
               <label for="unitId">Unit or room</label>
               <input id="unitId" class="form-control" readonly aria-describedby="unitId-error">
@@ -167,8 +243,8 @@
             </fieldset>
             <div>
               <label for="description">Description</label>
-              <textarea id="description" class="form-control" rows="5" aria-describedby="description-hint description-error"></textarea>
-              <div class="d-flex justify-content-between"><small id="description-hint">At least 10 characters</small><small id="counter">0 / 500</small></div>
+              <textarea id="description" autocomplete="off" class="form-control" rows="5" aria-describedby="description-hint description-error"></textarea>
+              <div class="d-flex justify-content-between"><small id="description-hint">At least 10 characters</small><small id="counter" aria-live="polite" aria-atomic="true">0 / 500</small></div>
               <p id="description-error" class="field-error"></p>
             </div>
             <div class="actions">
@@ -188,7 +264,7 @@
           <ol id="timeline" class="activity"></ol>
           <form id="comment-form" novalidate>
             <label for="comment">Comment</label>
-            <textarea id="comment" class="form-control" rows="3" aria-describedby="comment-error"></textarea>
+            <textarea id="comment" autocomplete="off" class="form-control" rows="3" aria-describedby="comment-error"></textarea>
             <p id="comment-error" class="field-error"></p>
             <button class="btn btn-outline-secondary">Add comment</button>
           </form>
@@ -207,7 +283,7 @@
             </form>
             <form id="complete-form" novalidate>
               <label for="completionNote">Completion note</label>
-              <textarea id="completionNote" class="form-control" rows="3" aria-describedby="completionNote-error"></textarea>
+              <textarea id="completionNote" autocomplete="off" class="form-control" rows="3" aria-describedby="completionNote-error"></textarea>
               <p id="completionNote-error" class="field-error"></p>
               <button class="btn btn-primary">Complete</button>
             </form>
@@ -215,24 +291,39 @@
         </section>
         <section id="dashboard" hidden>
           <div class="list-content">
-            <div class="heading-row">
-              <h1 tabindex="-1">Manager dashboard</h1>
+            <div class="dashboard-hero">
+              <div>
+                <p class="hero-date" id="dashboard-date"></p>
+                <h1 tabindex="-1">Manager dashboard</h1>
+                <p id="dashboard-greeting"></p>
+              </div>
+              <svg class="building-drawing" viewBox="0 0 340 220" aria-hidden="true"><use href="#building-sketch"></use></svg>
+            </div>
+            <div class="section-heading"><h2>Request overview</h2><p id="average"></p></div>
+            <div id="counts" class="row row-cols-2 row-cols-md-3"></div>
+            <div class="insights">
+              <div id="overdue-panel" class="card insight">
+                <h2>Needs attention</h2>
+                <ul id="overdue-list"></ul>
+              </div>
+              <div class="card insight">
+                <h2>Requests at a glance</h2>
+                <div id="status-chart"></div>
+                <h3>By category</h3>
+                <ul id="category-chart"></ul>
+              </div>
+            </div>
+            <div class="section-heading">
+              <h2>Maintenance requests</h2>
               <button id="export" type="button" class="btn btn-outline-secondary"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Export CSV</button>
             </div>
-            <div id="counts" class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-2"></div>
-            <p id="average"></p>
-            <div id="overdue-panel" class="card panel">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg> Overdue requests</h2>
-              <ul id="overdue-list"></ul>
-            </div>
-            <h2>Maintenance requests</h2>
             <div class="card toolbar">
               <button class="btn btn-outline-secondary filter-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-filters" aria-controls="dashboard-filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg> Filters</button>
               <div id="dashboard-filters" class="collapse filter-panel d-md-block">
                 <div class="filter-fields">
                   <div>
                     <label for="search">Search requests</label>
-                    <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="search" class="form-control" type="search"></div>
+                    <div class="search-wrap"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="search" autocomplete="off" class="form-control" type="search"></div>
                   </div>
                   <div>
                     <label for="dash-status">Status</label>
@@ -252,7 +343,7 @@
             </div>
           </div>
           <div class="row g-3 align-items-start">
-            <div class="col-lg-7 list-content">
+            <div class="col-md-5 col-lg-7 list-content">
               <div class="desktop-table d-none d-lg-block">
                 <div class="card table-responsive">
                   <table class="table align-middle mb-0">
@@ -273,7 +364,7 @@
               <div id="manager-list" class="d-lg-none"></div>
               <div id="dashboard-empty"></div>
             </div>
-            <div id="manager-detail" class="detail-slot col-lg-5">
+            <div id="manager-detail" class="detail-slot col-md-7 col-lg-5">
               <p class="card empty-detail"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>Select a request to see its details.</p>
             </div>
           </div>
@@ -285,7 +376,7 @@
             <div class="row g-3 align-items-start">
               <div class="col-md-5">
                 <label for="technicianName">Technician name</label>
-                <input id="technicianName" class="form-control" required aria-describedby="technicianName-error">
+                <input id="technicianName" autocomplete="off" class="form-control" required aria-describedby="technicianName-error">
                 <p class="field-error" id="technicianName-error"></p>
               </div>
               <div class="col-md-4">

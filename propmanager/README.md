@@ -74,7 +74,7 @@ Managers can choose About / Help → Load sample data for the training example, 
 
 Tenants can report an issue from the phone tab bar. Each request card shows the technician, status, last update and time left to respond. Managers can select a dashboard count to filter the queue. Selecting the same count again clears that status filter. Export CSV uses the filtered queue.
 
-At 768 px, tenant requests open beside the list and filters sit inline. At 992 px, the tab bar becomes a sidebar. Managers get six counts in a row and a table beside the detail panel. A long detail panel scrolls independently so the list stays available. On smaller screens Back returns from detail to the list.
+At 768 px, tenant requests open beside the list and filters sit inline. At 992 px, the tab bar becomes a sidebar. The dashboard shows two count cards per row on phones and three per row from 768 px, forming two rows on tablets and laptops. Managers see request cards beside the detail panel on tablets and a table beside it on laptops. Needs attention lists unassigned and overdue requests once each. The status chart counts each request once, and category bars show counts out of the total. A long detail panel scrolls independently so the list stays available. On smaller screens Back returns from detail to the list.
 
 The palette, type, spacing and focus tokens live in `css/style.css`. Each interface icon references the inline SVG sprite in `index.html`. Exact local times appear in detail facts or in the title of relative times. Response labels round remaining time up to the next minute.
 
@@ -99,6 +99,10 @@ Checks cover workload selection, the ID tie-break, unavailable and missing trade
 - [ ] Export the dashboard queue and check the filtered rows.
 
 ## Demo limits
+
+This is a client-side prototype.  
+A production version for hundreds of users would need a backend, real accounts and a shared database.  
+That work is future scope.
 
 The workspace is local to this browser. No real messages are sent. Dispatch uses simplified rules for learning. Role checks are client-side demonstrations only. The training example is optional.
 
